@@ -10,6 +10,9 @@
 `//def a class member vistor`  
 `lua_tinker::class_mem<ff>(L, "m_val", &ff::m_val);`  
 
+`//def a class member property`  
+`lua_tinker::class_property<ff>(L, "m_val", &ff::getVal, &ff::setVal);`
+
 `//def a class overload_func`  
 `lua_tinker::class_def<ff>(L, "test_overload",lua_tinker::args_type_overload_member_functor(`  
 `(int(ff::*)(int)) (&ff::test_overload),`  
