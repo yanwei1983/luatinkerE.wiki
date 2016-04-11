@@ -1,9 +1,15 @@
 `// def a class-constructor func`  
-`lua_tinker::class_con<ff>(L, lua_tinker::constructor<ff, int, double, unsigned char>::invoke);`  
+`lua_tinker::class_con<ff>(L, lua_tinker::constructor<ff, int, double, unsigned char>::invoke);`
+
+`//def a class_overload_constructor`
+`lua_tinker::class_con<ff>(L, lua_tinker::args_type_overload_constructor( lua_tinker::constructor<ff>(),														 lua_tinker::constructor<ff, int>(),														 lua_tinker::constructor<ff, int, double, unsigned char>()) );`
+  
 `//def a class func`  
-`lua_tinker::class_def<ff>(L, "test_memfn", &ff::test_memfn);`  
+`lua_tinker::class_def<ff>(L, "test_memfn", &ff::test_memfn);` 
+ 
 `//def a class member vistor`  
 `lua_tinker::class_mem<ff>(L, "m_val", &ff::m_val);`  
+
 `//def a class overload_func`  
 `lua_tinker::class_def<ff>(L, "test_overload",lua_tinker::args_type_overload_member_functor(`  
 `(int(ff::*)(int)) (&ff::test_overload),`  
